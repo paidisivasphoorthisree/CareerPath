@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>CareerPath</title>
+    <link rel="stylesheet" href="style.css"/>
+  </head>
+  <body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+      <h1 class="logo">CareerPath 🚀</h1>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#roles">Roles</a></li>
+        <li><a href="#resources">Resources</a></li>
+        <li><a href="#" onclick="showLogin()">Login</a></li>
+        <li><a href="#" onclick="showRegister()">Register</a></li>
+      </ul>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+      <h1>Find Your Career Path 🎯</h1>
+      <p>Explore job roles, learn the right technologies, and follow step by step roadmaps.</p>
+      <a href="#roles" class="btn">Explore Roles</a>
+    </section>
+
+    <!-- JOB ROLES SECTION -->
+    <section class="roles" id="roles">
+      <h2>Choose Your Career Role</h2>
+      <div class="roles-grid">
+
+        <div class="role-card" onclick="openRoadmap('frontend', 1)">
+          <h3>🖥️ Frontend Developer</h3>
+          <p>Build beautiful websites and user interfaces.</p>
+          <span class="tag">HTML • CSS • JavaScript • React</span>
+        </div>
+
+        <div class="role-card" onclick="openRoadmap('backend', 2)">
+          <h3>⚙️ Backend Developer</h3>
+          <p>Build servers, APIs and databases.</p>
+          <span class="tag">Node.js • Express • MongoDB</span>
+        </div>
+
+        <div class="role-card" onclick="openRoadmap('fullstack', 3)">
+          <h3>🌐 Full Stack Developer</h3>
+          <p>Master both frontend and backend development.</p>
+          <span class="tag">MERN Stack</span>
+        </div>
+
+        <div class="role-card" onclick="openRoadmap('datascience', 4)">
+          <h3>📊 Data Scientist</h3>
+          <p>Analyze data and build machine learning models.</p>
+          <span class="tag">Python • ML • TensorFlow</span>
+        </div>
+
+        <div class="role-card" onclick="openRoadmap('devops', 5)">
+          <h3>🛠️ DevOps Engineer</h3>
+          <p>Automate deployments and manage infrastructure.</p>
+          <span class="tag">Docker • AWS • CI/CD</span>
+        </div>
+
+        <div class="role-card" onclick="openRoadmap('android', 6)">
+          <h3>📱 Android Developer</h3>
+          <p>Build mobile apps for Android devices.</p>
+          <span class="tag">Java • Kotlin • Android Studio</span>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- RESOURCES SECTION -->
+    <section class="resources" id="resources">
+      <h2>Top Learning Resources</h2>
+      <div class="resources-grid">
+        <a href="https://www.w3schools.com" target="_blank" class="resource-card">
+          <h3>📘 W3Schools</h3>
+          <p>Best for HTML, CSS, JavaScript basics</p>
+        </a>
+        <a href="https://www.geeksforgeeks.org" target="_blank" class="resource-card">
+          <h3>📗 GeeksforGeeks</h3>
+          <p>Best for DSA, programming concepts</p>
+        </a>
+        <a href="https://www.youtube.com" target="_blank" class="resource-card">
+          <h3>📺 YouTube</h3>
+          <p>Free video tutorials for everything</p>
+        </a>
+        <a href="https://www.freecodecamp.org" target="_blank" class="resource-card">
+          <h3>💻 FreeCodeCamp</h3>
+          <p>Free coding courses with certificates</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- ROADMAP MODAL -->
+    <div class="modal" id="roadmapModal">
+      <div class="modal-content">
+        <span class="close" onclick="closeRoadmap()">✕</span>
+        <h2 id="modalTitle">Roadmap</h2>
+        <div id="modalBody"></div>
+      </div>
+    </div>
+
+    <!-- LOGIN MODAL -->
+    <div class="modal" id="loginModal">
+      <div class="modal-content small">
+        <span class="close" onclick="closeLogin()">✕</span>
+        <h2>Login 🔐</h2>
+        <input type="email" id="loginEmail" placeholder="Email" class="input"/>
+        <input type="password" id="loginPassword" placeholder="Password" class="input"/>
+        <button class="btn full" onclick="loginUser()">Login</button>
+        <p id="loginMsg" class="msg"></p>
+      </div>
+    </div>
+
+    <!-- REGISTER MODAL -->
+    <div class="modal" id="registerModal">
+      <div class="modal-content small">
+        <span class="close" onclick="closeRegister()">✕</span>
+        <h2>Register 📝</h2>
+        <input type="text" id="registerName" placeholder="Full Name" class="input"/>
+        <input type="email" id="registerEmail" placeholder="Email" class="input"/>
+        <input type="password" id="registerPassword" placeholder="Password" class="input"/>
+        <button class="btn full" onclick="registerUser()">Register</button>
+        <p id="registerMsg" class="msg"></p>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <p>Built with ❤️ by CareerPath | Helping students find their way</p>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
